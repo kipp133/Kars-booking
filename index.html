@@ -1,4 +1,5 @@
 <!doctype html>
+<!-- KARS Booking Manager V2: CRM and actual completed work -->
 <html lang="en-GB">
 <head>
 <meta charset="utf-8">
@@ -18,6 +19,8 @@ header{display:flex;align-items:center;justify-content:space-between;gap:12px;ma
 form{display:flex;flex-direction:column;gap:0}.form-section{padding:0 0 19px;margin-bottom:19px;border-bottom:1px solid var(--line)}.form-section h2{color:var(--text);margin-bottom:15px;display:flex;align-items:center;gap:8px}.section-icon{color:var(--blue);display:inline-flex;width:22px;height:22px;flex-shrink:0}.section-icon svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}.fields{display:grid;gap:13px}.two{display:grid;grid-template-columns:1fr 1fr;gap:12px;min-width:0}.field{display:flex;flex-direction:column;gap:6px;min-width:0}label,.field-label{font-size:13px;font-weight:600;color:var(--muted)}input,textarea,select{border:1px solid var(--line);background:var(--field);color:var(--text);border-radius:9px;padding:12px;width:100%;min-width:0;min-height:46px;font-size:16px}input[type=date],input[type=time]{min-width:0;-webkit-appearance:none;appearance:none}input::placeholder,textarea::placeholder{color:#8498aa}input[name=registration],input[name=postcode]{text-transform:uppercase}textarea{resize:vertical;line-height:1.45}select{appearance:auto}.radio-group{display:grid;gap:6px}.radio-item{display:flex;align-items:center;gap:10px;padding:10px 2px;min-height:40px;color:var(--text);font-size:15px;font-weight:450}.radio-item input{width:19px;min-height:19px;height:19px;accent-color:var(--blue);flex-shrink:0;margin:0}.status-options{display:grid;grid-template-columns:1fr 1fr;gap:8px}.status-option{position:relative;display:flex}.status-option input{position:absolute;width:1px;height:1px;min-height:1px;opacity:0}.status-option span{display:flex;justify-content:center;align-items:center;text-align:center;width:100%;min-height:44px;border:1px solid var(--line);border-radius:9px;background:var(--field);color:var(--muted);padding:8px}.status-option input:checked+span{color:white;background:var(--primary);border-color:var(--blue)}.status-option input:focus-visible+span{outline:2px solid var(--blue)}.form-actions{display:grid;gap:10px}.detail-heading{margin:20px 0}.detail-heading h1{color:var(--blue);font-size:30px;letter-spacing:.5px;overflow-wrap:anywhere}.detail-heading h2{margin-top:7px;overflow-wrap:anywhere}.detail-card{padding:0 14px;background:var(--panel);border:1px solid #263e50;border-radius:12px}.detail-row{display:grid;grid-template-columns:minmax(95px,35%) 1fr;gap:10px;padding:13px 0;border-bottom:1px solid #344959;line-height:1.45;font-size:14px}.detail-row:last-child{border-bottom:0}.detail-row .value{overflow-wrap:anywhere;white-space:pre-wrap}.detail-row a{color:var(--blue);text-decoration:underline}.detail-actions{display:grid;gap:10px;margin-top:18px}.detail-actions .two{gap:10px}.login{max-width:410px;margin:8vh auto 0}.login h1{margin-bottom:8px}.login .fields{margin:24px 0 18px}.login-footer{margin-top:22px;text-align:center}.login .wordmark{font-size:46px;letter-spacing:-2px}.login .sub{margin-bottom:34px;font-size:11px}.login .notice{margin-top:16px}.loading{padding:50px 0;text-align:center;color:var(--muted)}.footer-note{color:var(--muted);font-size:12px;text-align:center;margin:18px 0 0;line-height:1.4}.top-back{display:flex;justify-content:space-between;align-items:center}.back{padding-left:0}.sr-only{position:absolute;width:1px;height:1px;padding:0;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
 @media(min-width:650px){main{padding-left:30px;padding-right:30px}.date-tile{min-height:88px}.month-grid .date-tile{min-height:64px}.job{padding:18px}.form-section{padding-bottom:24px;margin-bottom:24px}.fields{gap:16px}.form-actions{grid-template-columns:1fr 2fr}.form-actions .notice{grid-column:1/-1}.detail-actions{grid-template-columns:1fr 1fr}.detail-actions>.full{grid-column:1/-1}.login{margin-top:13vh}}
 @media(max-width:360px){main{padding-left:11px;padding-right:11px}.week-grid,.month-grid{gap:3px}.date-tile .day-label{font-size:10px}.btn{padding-left:10px;padding-right:10px}.two{gap:7px}}
+
+.crm-nav{margin:0 0 20px}.crm-nav button{min-height:41px;font-size:14px}.crm-list{display:grid;gap:10px;margin-top:14px}.crm-search{margin-top:14px}.crm-item{padding:15px}.crm-item .job-title{margin:5px 0}.crm-count{font-size:12px;color:var(--muted)}.history-summary{margin:12px 0 18px;padding:14px;border:1px solid var(--line);border-radius:12px;background:var(--field);line-height:1.5;overflow-wrap:anywhere}.history-summary .small{margin-bottom:5px}.history-section{margin:23px 0 12px}.history-body{white-space:pre-wrap;overflow-wrap:anywhere;line-height:1.45}.reg-label{color:var(--blue);font-size:14px;font-weight:700}.profile-title{font-size:26px;margin:14px 0;overflow-wrap:anywhere}.profile-actions{display:flex;gap:10px;margin-top:14px;flex-wrap:wrap}.profile-actions .btn{flex:1}.completion-form .form-section:last-of-type{border-bottom:0;margin-bottom:0}.completion-form .form-section{padding-bottom:16px}.completion-title{margin-bottom:12px}.completion-help{font-size:13px;color:var(--muted);line-height:1.5;margin:0 0 12px}.crm-nav .active{background:var(--primary);color:white}
 </style>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 </head>
@@ -54,26 +57,40 @@ const span=n=>{n=Number(n);const h=Math.floor(n/60),m=n%60;return [h?h+' hr'+(h=
 const price=v=>v===null||v===''||v===undefined?'Not entered':Number(v).toLocaleString('en-GB',{style:'currency',currency:'GBP'});
 let client=null,session=null,jobs=[],selected=todayISO(),view='week',screen='calendar',detailId=null,editing=null,editVersion=null;
 let loaded=false,loadError='',busy=false,refreshGen=0,authEpoch=0,notice='',lastSync=null;
+let customers=[],vehicles=[],crmId=null,crmSearch='',detailBack='calendar',formBack='calendar',completionVersion=null,completionReturn='detail';
 function header(){return '<header><div><div class="wordmark">KARS</div><div class="sub">BOOKING MANAGER</div></div><div class="head-actions"><button type="button" class="btn secondary icon-btn" data-action="refresh" aria-label="Refresh bookings" title="Refresh bookings">↻</button><button type="button" class="btn ghost" data-action="signout">Sign out</button></div></header>'}
 function badge(s){return '<span class="badge '+esc(s)+'">'+esc(statusLabels[s]||s)+'</span>'}
 function alertHTML(msg,type='error'){return msg?'<div class="notice '+type+'" role="status">'+esc(msg)+'</div>':''}
 function setMessage(id,msg,type='error'){const el=document.getElementById(id);if(!el)return;el.textContent=msg;el.className='notice '+type;el.hidden=!msg}
 function renderLogin(err=''){app.innerHTML='<section class="login"><div class="wordmark">KARS</div><div class="sub">BOOKING MANAGER</div><h1>Sign in</h1><p class="muted">Your private KARS diary.</p><form id="login-form"><div class="fields"><div class="field"><label for="login-email">Email address</label><input id="login-email" name="email" type="email" autocomplete="username" required placeholder="Your email"></div><div class="field"><label for="login-password">Password</label><input id="login-password" name="password" type="password" autocomplete="current-password" required placeholder="Your password"></div></div><button class="btn full" type="submit">Sign in</button><div id="login-message" class="notice error" role="alert" '+(!err?'hidden':'')+'>'+esc(err)+'</div></form><p class="small login-footer">Kerbside Auto Repair Solutions</p></section>';document.getElementById('login-form').addEventListener('submit',login)}
 async function login(e){e.preventDefault();if(busy)return;const f=e.currentTarget, b=f.querySelector('button');if(!client){setMessage('login-message','Unable to load the connection. Refresh the page and try again.');return}busy=true;b.disabled=true;b.textContent='Signing in…';setMessage('login-message','');try{const {data,error}=await client.auth.signInWithPassword({email:f.email.value.trim(),password:f.password.value});if(error)throw error;if(!data.session)throw new Error('No session returned');acceptSession(data.session)}catch(err){setMessage('login-message','Unable to sign in. Check your email, password and connection.');}finally{busy=false;if(b.isConnected){b.disabled=false;b.textContent='Sign in'}}}
-function acceptSession(s){const before=session?.user?.id,after=s?.user?.id;if(before===after&&before){session=s;return}authEpoch++;refreshGen++;session=s;jobs=[];loaded=false;loadError='';lastSync=null;notice='';detailId=null;editing=null;screen='calendar';selected=todayISO();if(!s){renderLogin();return}render();refresh()}
+function acceptSession(s){const before=session?.user?.id,after=s?.user?.id;if(before===after&&before){session=s;return}authEpoch++;refreshGen++;session=s;jobs=[];customers=[];vehicles=[];crmId=null;crmSearch='';detailBack='calendar';formBack='calendar';completionVersion=null;loaded=false;loadError='';lastSync=null;notice='';detailId=null;editing=null;screen='calendar';selected=todayISO();if(!s){renderLogin();return}render();refresh()}
 async function signout(){if(busy||!client)return;if(!confirm('Sign out of KARS on this device?'))return;busy=true;try{const {error}=await client.auth.signOut({scope:'local'});if(error)throw error;acceptSession(null)}catch(e){alert('Could not sign out. Please try again.')}finally{busy=false}}
+async function fetchRows(table,owner,order){
+ let all=[];
+ for(let from=0;;from+=500){
+  let query=client.from(table).select('*').eq('user_id',owner);
+  for(const key of order)query=query.order(key);
+  const {data,error}=await query.range(from,from+499);
+  if(error)throw error;
+  all=all.concat(data||[]);if(!data||data.length<500)break;
+ }
+ return all;
+}
+const isForm=()=>screen==='form'||screen==='completion';
 async function refresh({renderAfter=true}={}){
  if(!session||!client)return false;
- const gen=++refreshGen, epoch=authEpoch, owner=session.user.id;let all=[];
+ const gen=++refreshGen,epoch=authEpoch,owner=session.user.id;
  try{
-  for(let from=0;;from+=500){
-   const {data,error}=await client.from('bookings').select('*').eq('user_id',owner).order('booking_date').order('start_time').order('id').range(from,from+499);
-   if(error)throw error;if(gen!==refreshGen||epoch!==authEpoch)return false;
-   all=all.concat(data||[]);if(!data||data.length<500)break;
-  }
-  jobs=all;loaded=true;loadError='';lastSync=new Date();
-  if(renderAfter&&screen!=='form')render();return true;
- }catch(e){if(gen!==refreshGen||epoch!==authEpoch)return false;loadError='Could not refresh bookings. Check your internet connection and try again.';if(renderAfter&&screen!=='form')render();return false}
+  const [all,cs,vs]=await Promise.all([
+   fetchRows('bookings',owner,['booking_date','start_time','id']),
+   fetchRows('kars_customers',owner,['customer_name','id']),
+   fetchRows('kars_vehicles',owner,['registration','id'])
+  ]);
+  if(gen!==refreshGen||epoch!==authEpoch)return false;
+  jobs=all;customers=cs;vehicles=vs;loaded=true;loadError='';lastSync=new Date();
+  if(renderAfter&&!isForm())render();return true;
+ }catch(e){if(gen!==refreshGen||epoch!==authEpoch)return false;loadError='Could not refresh KARS records. Check the connection and that the CRM database update is installed.';if(renderAfter&&!isForm())render();return false}
 }
 function activeJobs(date){return jobs.filter(j=>j.booking_date===date&&j.booking_status!=='cancelled')}
 function tile(d,week){const active=d===selected,now=d===todayISO(),count=activeJobs(d).length;return '<button type="button" class="date-tile'+(active?' active':'')+(now?' today':'')+'" data-action="date" data-date="'+d+'" aria-pressed="'+active+'" aria-label="'+esc(prettyDate(d)+', '+count+' bookings')+'">'+(week?'<span class="day-label">'+fmt(d,{weekday:'short'})+'</span>':'')+'<span class="date-num">'+Number(d.slice(8))+'</span><span class="dot'+(!count?' empty':'')+'"></span></button>'}
@@ -89,8 +106,26 @@ function calendarHTML(){
  return '<div class="statusline '+(loadError?'offline':'')+'" role="status"><span class="dot"></span>'+esc(status)+'</div>'+alertHTML(loadError)+alertHTML(notice,'success')+'<div class="seg" role="group" aria-label="Calendar view">'+['day','week','month'].map(v=>'<button type="button" class="'+(v===view?'active':'')+'" data-action="view" data-view="'+v+'" aria-pressed="'+(v===view)+'">'+v[0].toUpperCase()+v.slice(1)+'</button>').join('')+'</div><div class="calendar-nav"><button type="button" data-action="prev" class="btn ghost icon-btn nav-arrow" aria-label="Previous '+view+'">‹</button><strong>'+current+'</strong><button type="button" data-action="next" class="btn ghost icon-btn nav-arrow" aria-label="Next '+view+'">›</button></div>'+cal+'<button class="btn secondary today-button" data-action="today">Today</button><div class="rule"></div><div class="section-heading"><div><h2>'+prettyDate(selected)+'</h2><p class="small">'+(loaded?count+' '+(count===1?'job':'jobs')+' booked':'Checking availability…')+'</p></div><button type="button" class="btn" data-action="add" '+(!loaded?'disabled':'')+'>＋ Add</button></div><div class="job-list">'+(cards||'<div class="empty-state"><span class="empty-symbol" aria-hidden="true">▦</span>'+(loaded?'No jobs booked for this date':loadError?'Unable to load bookings':'Loading…')+'</div>')+'</div><button class="btn full new-button" data-action="add" '+(!loaded?'disabled':'')+'>＋ New Booking</button>';
 }
 function detailRow(label,value,link){const raw=String(value??'').trim()||'Not entered';return '<div class="detail-row"><span class="muted">'+esc(label)+'</span><span class="value">'+(link?'<a href="'+esc(link)+'">'+esc(raw)+'</a>':esc(raw))+'</span></div>'}
-function detailHTML(){const j=jobs.find(j=>j.id===detailId);if(!j)return '<button class="btn ghost back" data-action="back">‹ Calendar</button>'+alertHTML('This booking is no longer available.');const tel=j.phone&&/^[+\d ()-]+$/.test(j.phone)?'tel:'+j.phone.replace(/[^+\d]/g,''):null;const mail=j.email&&/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(j.email)?'mailto:'+encodeURIComponent(j.email).replace('%40','@'):null;
-return '<div class="top-back"><button class="btn ghost back" data-action="back">‹ Calendar</button>'+badge(j.booking_status)+'</div>'+alertHTML(loadError)+alertHTML(notice,'success')+'<div class="detail-heading"><h1>'+esc(j.registration)+'</h1><h2>'+esc(j.work_required)+'</h2></div><div class="detail-card">'+detailRow('Appointment',prettyDate(j.booking_date)+' · '+j.start_time.slice(0,5)+'–'+hhmm(minutes(j.start_time)+j.duration_minutes))+detailRow('Duration',span(j.duration_minutes))+detailRow('Customer',j.customer_name)+detailRow('Phone',j.phone,tel)+detailRow('Email',j.email,mail)+detailRow('Vehicle',[j.make,j.model].filter(Boolean).join(' '))+detailRow('Address',j.address+', '+j.postcode)+detailRow('Quoted price',price(j.quoted_price))+detailRow('Parts',partsLabels[j.parts_status]||j.parts_status)+detailRow('Notes',j.notes)+'</div><div id="detail-message" class="notice error" role="alert" hidden></div><div class="detail-actions"><button class="btn full" data-action="edit">Edit booking</button>'+(j.booking_status==='confirmed'||j.booking_status==='provisional'?'<button class="btn secondary" data-action="complete">✓ Mark completed</button><button class="btn danger" data-action="cancel">Cancel booking</button>':'')+'</div>';
+function completionDetail(j){
+ if(j.booking_status!=='completed')return '';
+ return '<h2 class="history-section">Actual work completed</h2>'+(j.completed_work?'<div class="detail-card">'+
+ detailRow('Completed on',j.completed_on?prettyDate(j.completed_on)+' '+j.completed_on.slice(0,4):'Not recorded')+
+ detailRow('Work completed',j.completed_work)+detailRow('Mileage',j.mileage==null?'Not recorded':Number(j.mileage).toLocaleString('en-GB')+' miles')+
+ detailRow('Parts fitted',j.parts_fitted)+detailRow('Final price',price(j.final_price))+detailRow('Invoice ref.',j.invoice_reference)+detailRow('Completion notes',j.completion_notes)+'</div>':
+ '<div class="notice">This job was completed before the repair history feature was installed. Add the actual work before relying on this record.</div>');
+}
+function detailHTML(){
+ const j=jobs.find(j=>j.id===detailId);
+ const backLabel=detailBack==='customer'?'Customer':detailBack==='vehicle'?'Vehicle':'Calendar';
+ if(!j)return '<button class="btn ghost back" data-action="back">‹ '+backLabel+'</button>'+alertHTML('This booking is no longer available.');
+ const tel=j.phone&&/^[+\d ()-]+$/.test(j.phone)?'tel:'+j.phone.replace(/[^+\d]/g,''):null;
+ const mail=j.email&&/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(j.email)?'mailto:'+encodeURIComponent(j.email).replace('%40','@'):null;
+ let actions=j.booking_status==='completed'?'<button class="btn full" data-action="complete">'+(j.completed_work?'Edit completion record':'Add completion record')+'</button>':'<button class="btn full" data-action="edit">Edit booking</button>';
+ if(j.booking_status==='confirmed'||j.booking_status==='provisional')actions+='<button class="btn secondary" data-action="complete">✓ Mark completed</button><button class="btn danger" data-action="cancel">Cancel booking</button>';
+ return '<div class="top-back"><button class="btn ghost back" data-action="back">‹ '+backLabel+'</button>'+badge(j.booking_status)+'</div>'+alertHTML(loadError)+alertHTML(notice,'success')+
+ '<div class="detail-heading"><h1>'+esc(j.registration)+'</h1><h2>'+esc(j.work_required)+'</h2></div>'+
+ '<div class="detail-card">'+detailRow('Work booked',j.work_required)+detailRow('Appointment',prettyDate(j.booking_date)+' · '+j.start_time.slice(0,5)+'–'+hhmm(minutes(j.start_time)+j.duration_minutes))+detailRow('Duration',span(j.duration_minutes))+detailRow('Customer',j.customer_name)+detailRow('Phone',j.phone,tel)+detailRow('Email',j.email,mail)+detailRow('Vehicle',[j.make,j.model].filter(Boolean).join(' '))+detailRow('Address',j.address+', '+j.postcode)+detailRow('Quoted price',price(j.quoted_price))+detailRow('Parts',partsLabels[j.parts_status]||j.parts_status)+detailRow('Booking notes',j.notes)+'</div>'+completionDetail(j)+
+ '<div id="detail-message" class="notice error" role="alert" hidden></div><div class="detail-actions">'+actions+'</div>';
 }
 function field(label,name,value,placeholder='',type='text',required=false,extra=''){return '<div class="field"><label for="'+name+'">'+esc(label)+(required?' *':'')+'</label><input id="'+name+'" name="'+name+'" type="'+type+'" value="'+esc(value)+'" placeholder="'+esc(placeholder)+'" '+(required?'required ':'')+extra+'></div>'}
 function area(label,name,value,placeholder,rows,required=false){return '<div class="field"><label for="'+name+'">'+esc(label)+(required?' *':'')+'</label><textarea id="'+name+'" name="'+name+'" rows="'+rows+'" maxlength="4000" placeholder="'+esc(placeholder)+'" '+(required?'required':'')+'>'+esc(value)+'</textarea></div>'}
@@ -104,13 +139,94 @@ function formHTML(j={}){
  section('pin','Job Location',area('Address','address',j.address,'House number and street',2,true)+field('Postcode','postcode',j.postcode,'HD9 …','text',true,'autocapitalize="characters" autocomplete="off" maxlength="20"'))+
  section('wrench','Job Details',area('Work required','work_required',j.work_required,'e.g. Full service and front brake pads',2,true)+area('Additional notes','notes',j.notes,'Fault symptoms, access, locking wheel nut key, etc.',3))+
  section('calendar','Appointment',field('Date','booking_date',j.booking_date||selected,'','date',true)+'<div class="two">'+field('Start time','start_time',(j.start_time||'09:00').slice(0,5),'','time',true,'step="60"')+'<div class="field"><label for="duration_minutes">Estimated duration</label><select id="duration_minutes" name="duration_minutes">'+durations.map(n=>'<option value="'+n+'" '+(n===(j.duration_minutes||60)?'selected':'')+'>'+span(n)+'</option>').join('')+'</select></div></div>')+
- section('pound','Pricing &amp; Parts',field('Quoted price (£)','quoted_price',j.quoted_price,'0.00','number',false,'min="0" max="99999999.99" step="0.01" inputmode="decimal"')+'<div class="field"><div class="field-label" id="parts-label">Parts status</div><div class="radio-group" role="group" aria-labelledby="parts-label">'+Object.entries(partsLabels).map(([key,label])=>'<label class="radio-item"><input type="radio" name="parts_status" value="'+key+'" '+(parts===key?'checked':'')+'><span>'+label+'</span></label>').join('')+'</div></div><div class="field"><div class="field-label" id="booking-status-label">Booking status</div><div class="status-options" role="group" aria-labelledby="booking-status-label">'+(editing?Object.keys(statusLabels):['provisional','confirmed']).map(s=>'<label class="status-option"><input type="radio" name="booking_status" value="'+s+'" '+(status===s?'checked':'')+'><span>'+statusLabels[s]+'</span></label>').join('')+'</div></div>')+
+ section('pound','Pricing &amp; Parts',field('Quoted price (£)','quoted_price',j.quoted_price,'0.00','number',false,'min="0" max="99999999.99" step="0.01" inputmode="decimal"')+'<div class="field"><div class="field-label" id="parts-label">Parts status</div><div class="radio-group" role="group" aria-labelledby="parts-label">'+Object.entries(partsLabels).map(([key,label])=>'<label class="radio-item"><input type="radio" name="parts_status" value="'+key+'" '+(parts===key?'checked':'')+'><span>'+label+'</span></label>').join('')+'</div></div><div class="field"><div class="field-label" id="booking-status-label">Booking status</div><div class="status-options" role="group" aria-labelledby="booking-status-label">'+(editing?['provisional','confirmed','cancelled']:['provisional','confirmed']).map(s=>'<label class="status-option"><input type="radio" name="booking_status" value="'+s+'" '+(status===s?'checked':'')+'><span>'+statusLabels[s]+'</span></label>').join('')+'</div></div>')+
  '<div id="form-message" class="notice error" role="alert" hidden></div><div class="form-actions"><button type="button" class="btn secondary" data-action="discard">Cancel</button><button type="submit" class="btn full">✓ Save Booking</button></div></form>';
 }
-function render(){if(!session){renderLogin();return}if(screen==='form')return;app.innerHTML=header()+(screen==='detail'?detailHTML():calendarHTML());const d=document.getElementById('calendar-date');if(d)d.onchange=()=>{if(d.value){selected=d.value;notice='';render()}}}
-function openForm(j){screen='form';editing=j?.id||null;editVersion=j?.updated_at||null;app.innerHTML=header()+formHTML(j||{});document.getElementById('booking-form').addEventListener('submit',save);window.scrollTo(0,0)}
+function navHTML(){const active=screen==='customer'?'customers':screen==='vehicle'?'vehicles':screen;return '<nav class="seg crm-nav" aria-label="KARS sections">'+[['calendar','Calendar'],['customers','Customers'],['vehicles','Vehicles']].map(([key,label])=>'<button type="button" data-action="nav" data-view="'+key+'" class="'+(key===active?'active':'')+'" aria-pressed="'+(key===active)+'">'+label+'</button>').join('')+'</nav>'}
+function matches(s,q){return String(s??'').toLowerCase().includes(q)}
+const compact=s=>String(s??'').toLowerCase().replace(/[^a-z0-9]/g,'');
+function historyFor(key,id){return jobs.filter(j=>j[key]===id&&j.booking_status==='completed').sort((a,b)=>(b.completed_on||b.booking_date).localeCompare(a.completed_on||a.booking_date)||b.updated_at.localeCompare(a.updated_at))}
+function recordCount(n){return n+' completed '+(n===1?'job':'jobs')}
+function crmListHTML(){
+ const q=crmSearch.trim().toLowerCase(),key=screen==='customers'?'customer_id':'vehicle_id';
+ const list=(screen==='customers'?customers:vehicles).filter(r=>{
+  if(!q)return true;
+  if(screen==='customers')return [r.customer_name,r.phone,r.email,r.address,r.postcode].some(x=>matches(x,q))||compact(r.phone).includes(compact(q))&&compact(q).length>0||jobs.some(j=>j.customer_id===r.id&&compact(j.registration).includes(compact(q))&&compact(q).length>0);
+  return [r.registration,r.make,r.model].some(x=>matches(x,q))||compact(r.registration).includes(compact(q))&&compact(q).length>0;
+ });
+ if(!list.length)return '<div class="empty-state">'+(loaded?(q?'No matching records':'Records will appear when bookings are added.'):'Loading records…')+'</div>';
+ return list.map(r=>{const customer=screen==='customers';
+  return '<button type="button" class="job crm-item" data-action="'+(customer?'customer':'vehicle')+'" data-id="'+esc(r.id)+'"><div class="topline"><span class="reg-label">'+esc(customer?r.customer_name:r.registration)+'</span><span class="crm-count">'+recordCount(historyFor(key,r.id).length)+'</span></div><div class="job-title">'+esc(customer?r.phone:[r.make,r.model].filter(Boolean).join(' ')||'Vehicle details not entered')+'</div><div class="bottomline"><span>'+esc(customer?r.postcode:'View vehicle history')+'</span><span>›</span></div></button>';
+ }).join('');
+}
+function crmHTML(){const isCustomer=screen==='customers';return alertHTML(loadError)+alertHTML(notice,'success')+'<div class="section-heading"><div><h1>'+(isCustomer?'Customers':'Vehicles')+'</h1><p class="small">'+(isCustomer?customers.length:vehicles.length)+' saved records</p></div></div><div class="field crm-search"><label for="crm-search">Search '+(isCustomer?'customers':'vehicles')+'</label><input id="crm-search" type="search" autocomplete="off" placeholder="'+(isCustomer?'Name, phone or registration':'Registration, make or model')+'" value="'+esc(crmSearch)+'"></div><div id="crm-list" class="crm-list">'+crmListHTML()+'</div>'}
+function historyCards(entries){
+ if(!entries.length)return '<div class="empty-state">No completed jobs yet.</div>';
+ return entries.map(j=>'<button class="job" data-action="detail" data-id="'+esc(j.id)+'"><div class="topline"><span class="job-time">'+esc(prettyDate(j.completed_on||j.booking_date)+' '+(j.completed_on||j.booking_date).slice(0,4))+'</span>'+badge('completed')+'</div><div class="job-title">'+esc(j.registration)+' – '+esc(j.completed_work||'Actual work not recorded')+'</div><div class="bottomline"><span>'+esc(j.mileage==null?'Mileage not recorded':Number(j.mileage).toLocaleString('en-GB')+' miles')+'</span><span>›</span></div></button>').join('');
+}
+function profileHTML(){
+ const isCustomer=screen==='customer',row=(isCustomer?customers:vehicles).find(r=>r.id===crmId);
+ if(!row)return '<button class="btn ghost back" data-action="profile-back">‹ Back</button>'+alertHTML('Record no longer available.');
+ const history=historyFor(isCustomer?'customer_id':'vehicle_id',row.id);
+ let associations='';
+ if(isCustomer){const ids=new Set(jobs.filter(j=>j.customer_id===row.id).map(j=>j.vehicle_id).filter(Boolean));const related=vehicles.filter(v=>ids.has(v.id));associations='<h2 class="history-section">Vehicles</h2><div class="crm-list">'+(related.length?related.map(v=>'<button class="job" data-action="vehicle" data-id="'+esc(v.id)+'"><div class="topline"><span class="job-title">'+esc(v.registration)+'</span><span>›</span></div><div class="small">'+esc([v.make,v.model].filter(Boolean).join(' '))+'</div></button>').join(''):'<div class="empty-state">No vehicles linked yet.</div>')+'</div>';}
+ return '<button class="btn ghost back" data-action="profile-back">‹ '+(isCustomer?'Customers':'Vehicles')+'</button>'+alertHTML(loadError)+'<h1 class="profile-title blue">'+esc(isCustomer?row.customer_name:row.registration)+'</h1>'+
+ '<div class="detail-card">'+(isCustomer?detailRow('Phone',row.phone)+detailRow('Email',row.email)+detailRow('Address',row.address+', '+row.postcode):detailRow('Vehicle',[row.make,row.model].filter(Boolean).join(' '))+detailRow('Registration',row.registration))+'</div>'+
+ '<div class="profile-actions"><button class="btn" data-action="profile-add">＋ New booking</button></div>'+associations+'<h2 class="history-section">Completed jobs</h2><div class="small">'+recordCount(history.length)+'</div><div class="crm-list">'+historyCards(history)+'</div>';
+}
+function render(){if(!session){renderLogin();return}if(isForm())return;
+ const nav=screen==='detail'?'':navHTML();
+ const content=screen==='detail'?detailHTML():screen==='customers'||screen==='vehicles'?crmHTML():screen==='customer'||screen==='vehicle'?profileHTML():calendarHTML();
+ // Refreshes should not interrupt a search.
+ const prevSearch=document.getElementById('crm-search');const wasSearch=prevSearch&&document.activeElement===prevSearch;
+ app.innerHTML=header()+nav+content;
+ const d=document.getElementById('calendar-date');if(d)d.onchange=()=>{if(d.value){selected=d.value;notice='';render()}};
+ const input=document.getElementById('crm-search');if(input){input.addEventListener('input',()=>{crmSearch=input.value;document.getElementById('crm-list').innerHTML=crmListHTML()});if(wasSearch){input.focus();try{input.setSelectionRange(input.value.length,input.value.length)}catch(e){}}}
+}
+function openForm(j,defaults={}){
+ formBack=screen;screen='form';editing=j?.id||null;editVersion=j?.updated_at||null;
+ app.innerHTML=header()+formHTML(j||defaults);
+ document.getElementById('booking-form').addEventListener('submit',save);window.scrollTo(0,0);
+}
+function completionHTML(j){
+ const legacy=j.booking_status==='completed'&&!j.completed_work;
+ const date=j.completed_on||(legacy?j.booking_date:todayISO());
+ return '<div class="top-back"><button class="btn ghost back" data-action="discard-completion">‹ Back</button>'+badge(j.booking_status)+'</div>'+
+ '<h1 class="section-heading completion-title">'+(j.completed_work?'Edit Completion':'Complete Job')+'</h1><div class="history-summary"><div class="small">Work booked · '+esc(j.registration)+'</div><strong class="history-body">'+esc(j.work_required)+'</strong><div class="small" style="margin-top:8px">Quoted '+esc(price(j.quoted_price))+'</div></div>'+
+ '<p class="completion-help">Record what was actually carried out, including any extra repairs. The original booking stays unchanged.</p>'+
+ '<form id="completion-form" class="completion-form">'+
+ section('wrench','Completed work',area('Work actually completed','completed_work',j.completed_work||'','e.g. Replaced front discs, pads and seized NS front caliper.',4,true)+
+ field('Completion date','completed_on',date,'','date',true,'max="'+todayISO()+'"')+
+ field('Mileage (miles)','mileage',j.mileage,'Optional','number',false,'min="0" max="2147483647" step="1" inputmode="numeric"')+
+ area('Parts fitted','parts_fitted',j.parts_fitted,'Parts, brand or part numbers if available',3)+area('Additional notes / advisories','completion_notes',j.completion_notes,'Faults found, additional work agreed, warranty notes…',3))+
+ section('pound','Final price & invoice',field('Final price (£)','final_price',j.final_price,'Optional','number',false,'min="0" max="99999999.99" step="0.01" inputmode="decimal"')+field('QuickBooks invoice reference','invoice_reference',j.invoice_reference,'Optional','text',false,'maxlength="160"'))+
+ '<div id="completion-message" class="notice error" role="alert" hidden></div><div class="form-actions"><button class="btn secondary" type="button" data-action="discard-completion">Cancel</button><button class="btn full" type="submit">✓ '+(j.booking_status==='completed'?'Save completion':'Complete &amp; Save History')+'</button></div></form>';
+}
+function openCompletion(){
+ const j=jobs.find(x=>x.id===detailId);if(!j||j.booking_status==='cancelled')return;
+ completionVersion=j.updated_at;completionReturn=screen;screen='completion';
+ app.innerHTML=header()+completionHTML(j);
+ document.getElementById('completion-form').addEventListener('submit',saveCompletion);window.scrollTo(0,0);
+}
+async function saveCompletion(e){
+ e.preventDefault();if(busy||!session)return;
+ const f=e.currentTarget,b=f.querySelector('[type=submit]'),data=new FormData(f),get=k=>String(data.get(k)||'').trim();
+ const payload={completed_work:get('completed_work'),completed_on:get('completed_on'),mileage:get('mileage')===''?null:Number(get('mileage')),parts_fitted:get('parts_fitted')||null,completion_notes:get('completion_notes')||null,final_price:get('final_price')===''?null:Number(get('final_price')),invoice_reference:get('invoice_reference')||null,booking_status:'completed'};
+ if(!payload.completed_work||!payload.completed_on){setMessage('completion-message','Please enter the actual work completed and the completion date.');return}
+ if(payload.completed_on>todayISO()){setMessage('completion-message','Completion date cannot be in the future.');return}
+ if(payload.mileage!=null&&(!Number.isInteger(payload.mileage)||payload.mileage<0)){setMessage('completion-message','Enter a valid mileage in whole miles.');return}
+ busy=true;b.disabled=true;const label=b.textContent;b.textContent='Saving…';setMessage('completion-message','');
+ const epoch=authEpoch,owner=session.user.id;
+ try{
+  const {data,error}=await client.from('bookings').update(payload).eq('id',detailId).eq('user_id',owner).eq('updated_at',completionVersion).select().maybeSingle();
+  if(epoch!==authEpoch)return;
+  if(error||!data)throw new Error('The completion could not be saved. Check your connection or reopen the job if it was changed on another device.');
+  jobs=jobs.map(j=>j.id===data.id?data:j);screen='detail';notice='Job completed. Repair history saved.';render();window.scrollTo(0,0);await refresh();
+ }catch(err){setMessage('completion-message',err.message)}finally{busy=false;if(b.isConnected){b.disabled=false;b.textContent=label}}
+}
 function conflict(payload){if(payload.booking_status==='cancelled')return null;const start=minutes(payload.start_time),end=start+payload.duration_minutes;return jobs.find(j=>j.id!==editing&&j.booking_date===payload.booking_date&&j.booking_status!=='cancelled'&&minutes(j.start_time)<end&&minutes(j.start_time)+j.duration_minutes>start)}
 async function save(e){e.preventDefault();if(busy||!session)return;const f=e.currentTarget,b=f.querySelector('[type=submit]'),data=new FormData(f),get=k=>String(data.get(k)||'').trim();const payload={customer_name:get('customer_name'),phone:get('phone'),email:get('email')||null,registration:get('registration').toUpperCase(),make:get('make')||null,model:get('model')||null,address:get('address'),postcode:get('postcode').toUpperCase(),work_required:get('work_required'),notes:get('notes')||null,booking_date:get('booking_date'),start_time:get('start_time'),duration_minutes:Number(get('duration_minutes')),quoted_price:get('quoted_price')===''?null:Number(get('quoted_price')),parts_status:get('parts_status'),booking_status:get('booking_status')};
+ if(payload.booking_status==='completed'){setMessage('form-message','Use the completion form to record actual work.');return}
  if(['customer_name','phone','registration','address','postcode','work_required','booking_date','start_time'].some(k=>!payload[k])){setMessage('form-message','Please complete every required field.');return}
  const end=minutes(payload.start_time)+payload.duration_minutes;if(end>1440){setMessage('form-message','The appointment must finish on the same date.');return}
  busy=true;b.disabled=true;b.textContent='Saving…';setMessage('form-message','');const epoch=authEpoch,owner=session.user.id;
@@ -122,20 +238,50 @@ async function save(e){e.preventDefault();if(busy||!session)return;const f=e.cur
  if(epoch!==authEpoch)return;if(result.error)throw new Error('The save could not be confirmed. Refresh the diary before trying again.');if(!result.data)throw new Error('This booking was changed or removed. Go back and refresh.');
  jobs=jobs.filter(j=>j.id!==result.data.id).concat(result.data);selected=payload.booking_date;detailId=null;screen='calendar';editing=null;notice='Booking saved.';render();window.scrollTo(0,0);await refresh();
  }catch(err){setMessage('form-message',err.message||'Could not save booking. Please try again.')}finally{busy=false;if(b.isConnected){b.disabled=false;b.textContent='✓ Save Booking'}}}
-async function statusChange(status){if(busy||!session)return;const j=jobs.find(x=>x.id===detailId);if(!j)return;if(status==='cancelled'&&!confirm('Cancel this booking? It will remain in your diary as cancelled.'))return;if(status==='completed'&&!confirm('Mark this job as completed?'))return;busy=true;const epoch=authEpoch;try{const {data,error}=await client.from('bookings').update({booking_status:status}).eq('id',j.id).eq('user_id',session.user.id).eq('updated_at',j.updated_at).select().maybeSingle();if(epoch!==authEpoch)return;if(error||!data)throw new Error('Could not update booking. Refresh and try again.');jobs=jobs.map(x=>x.id===data.id?data:x);notice=status==='completed'?'Job completed.':'Booking cancelled.';render();await refresh()}catch(err){setMessage('detail-message',err.message)}finally{busy=false}}
-app.addEventListener('click',async e=>{const t=e.target.closest('[data-action]');if(!t||busy)return;const a=t.dataset.action;if(a==='signout'){if(screen==='form'&&!confirm('Discard this form?'))return;return signout()}if(a==='refresh'){if(screen==='form'){setMessage('form-message','Availability is checked again when you save.','success');return}notice='';return refresh()}if(!session)return;
- if(a==='discard'){if(!confirm('Discard unsaved changes?'))return;screen=editing?'detail':'calendar';editing=null;notice='';render();window.scrollTo(0,0);return}
- if(a==='edit'){const j=jobs.find(x=>x.id===detailId);if(j)openForm(j);return}
+async function cancelBooking(){
+ if(busy||!session)return;const j=jobs.find(x=>x.id===detailId);
+ if(!j||!['provisional','confirmed'].includes(j.booking_status)||!confirm('Cancel this booking? It will remain in your diary as cancelled.'))return;
+ busy=true;const epoch=authEpoch;
+ try{const {data,error}=await client.from('bookings').update({booking_status:'cancelled'}).eq('id',j.id).eq('user_id',session.user.id).eq('updated_at',j.updated_at).select().maybeSingle();
+ if(epoch!==authEpoch)return;if(error||!data)throw new Error('Could not update booking. Refresh and try again.');
+ jobs=jobs.map(x=>x.id===data.id?data:x);notice='Booking cancelled.';render();await refresh()
+ }catch(err){setMessage('detail-message',err.message)}finally{busy=false}
+}
+app.addEventListener('click',async e=>{
+ const t=e.target.closest('[data-action]');if(!t||busy)return;const a=t.dataset.action;
+ if(a==='signout'){if(isForm()&&!confirm('Discard this form?'))return;return signout()}
+ if(a==='refresh'){if(isForm()){setMessage(screen==='completion'?'completion-message':'form-message','Save or close this form before refreshing.','success');return}notice='';return refresh()}
+ if(!session)return;
+ if(a==='discard'||a==='discard-completion'){if(!confirm('Discard unsaved changes?'))return;screen=a==='discard-completion'?completionReturn:formBack;editing=null;notice='';render();window.scrollTo(0,0);return}
+ if(a==='edit'){const j=jobs.find(x=>x.id===detailId);if(j&&j.booking_status!=='completed')openForm(j);return}
  if(a==='add'){if(loaded)openForm();return}
- if(a==='complete')return statusChange('completed');if(a==='cancel')return statusChange('cancelled');
- notice='';if(a==='view')view=t.dataset.view;else if(a==='date')selected=t.dataset.date;else if(a==='today')selected=todayISO();else if(a==='prev'||a==='next'){const n=a==='next'?1:-1;selected=view==='month'?monthShift(selected,n):shift(selected,n*(view==='week'?7:1))}else if(a==='detail'){detailId=t.dataset.id;screen='detail'}else if(a==='back'){screen='calendar';detailId=null}render();if(a==='back'||a==='detail')window.scrollTo(0,0)
+ if(a==='complete')return openCompletion();if(a==='cancel')return cancelBooking();
+ if(a==='profile-add'){
+  if(!loaded)return;
+  if(screen==='customer'){
+   const c=customers.find(x=>x.id===crmId);if(c)openForm(null,{customer_name:c.customer_name,phone:c.phone,email:c.email,address:c.address,postcode:c.postcode});
+  }else if(screen==='vehicle'){const v=vehicles.find(x=>x.id===crmId);if(v)openForm(null,{registration:v.registration,make:v.make,model:v.model});}
+  return;
+ }
+ notice='';
+ if(a==='nav'){screen=t.dataset.view;crmSearch='';crmId=null;detailId=null}
+ else if(a==='profile-back'){screen=screen==='customer'?'customers':'vehicles';crmId=null;crmSearch=''}
+ else if(a==='customer'||a==='vehicle'){screen=a;crmId=t.dataset.id;crmSearch=''}
+ else if(a==='view')view=t.dataset.view;
+ else if(a==='date')selected=t.dataset.date;
+ else if(a==='today')selected=todayISO();
+ else if(a==='prev'||a==='next'){const n=a==='next'?1:-1;selected=view==='month'?monthShift(selected,n):shift(selected,n*(view==='week'?7:1))}
+ else if(a==='detail'){detailBack=screen==='customer'||screen==='vehicle'?screen:'calendar';detailId=t.dataset.id;screen='detail'}
+ else if(a==='back'){screen=detailBack;detailId=null}
+ render();if(['back','detail','nav','customer','vehicle','profile-back'].includes(a))window.scrollTo(0,0)
 });
+
 async function init(){if(!window.supabase){renderLogin('Could not load the connection. Check your internet and refresh.');return}
  try{client=window.supabase.createClient(URL_SB,PUBLIC_KEY,{auth:{persistSession:true,autoRefreshToken:true,detectSessionInUrl:false}});client.auth.onAuthStateChange((_event,s)=>{setTimeout(()=>acceptSession(s),0)});const {data,error}=await client.auth.getSession();if(error)throw error;acceptSession(data.session);if(!data.session)renderLogin()}catch(e){renderLogin('Unable to connect to KARS. Refresh and try again.')}
 }
-document.addEventListener('visibilitychange',()=>{if(!document.hidden&&session&&!busy&&screen!=='form')refresh()});
-window.addEventListener('focus',()=>{if(session&&!busy&&screen!=='form')refresh()});
-setInterval(()=>{if(session&&!document.hidden&&!busy&&screen!=='form')refresh()},30000);
+document.addEventListener('visibilitychange',()=>{if(!document.hidden&&session&&!busy&&!isForm())refresh()});
+window.addEventListener('focus',()=>{if(session&&!busy&&!isForm())refresh()});
+setInterval(()=>{if(session&&!document.hidden&&!busy&&!isForm())refresh()},30000);
 init();
 </script>
 </body>
